@@ -309,9 +309,9 @@ export function AdminPage() {
           className="w-full max-w-md rounded-[2rem] border border-white/70 bg-white/80 p-8 shadow-lg backdrop-blur"
         >
           <img
-            src={siteConfig.mascotSrc}
+            src={siteConfig.mascots.hug}
             alt=""
-            className="mx-auto h-20 w-20 rounded-full object-cover"
+            className="mx-auto h-24 w-24 object-contain"
           />
           <h1 className="mt-4 text-center font-display text-3xl font-bold text-blood">
             Panel Bendito

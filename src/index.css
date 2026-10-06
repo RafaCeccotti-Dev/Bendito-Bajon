@@ -69,6 +69,46 @@ body {
   }
 }
 
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes fly-tilt {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(-18px, -26px) rotate(5deg);
+  }
+}
+
+@keyframes glide {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate(22px, -18px) rotate(-5deg);
+  }
+}
+
+@keyframes cloud-slide {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(36px);
+  }
+}
+
 .animate-floaty {
   animation: floaty 5s ease-in-out infinite;
 }
@@ -83,6 +123,34 @@ body {
 
 .animate-fade-up {
   animation: fade-up 700ms ease-out both;
+}
+
+.animate-bob {
+  animation: bob 6.5s ease-in-out infinite;
+}
+
+.animate-fly-tilt {
+  animation: fly-tilt 8s ease-in-out infinite;
+}
+
+.animate-glide {
+  animation: glide 9.5s ease-in-out infinite;
+}
+
+.animate-cloud-slide {
+  animation: cloud-slide 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-drift,
+  .animate-drift-slow,
+  .animate-bob,
+  .animate-fly-tilt,
+  .animate-glide,
+  .animate-cloud-slide {
+    animation: none;
+  }
 }
 
 .sky-bg {

@@ -27,3 +27,5 @@ public/menu-temp/
 *.njsproj
 *.sln
 *.sw?
+*.code-workspace
+docs/WhatsApp Image*

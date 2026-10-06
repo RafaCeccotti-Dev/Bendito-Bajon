@@ -6,7 +6,15 @@ export const siteConfig = {
   catalogUrl: "https://wa.me/c/5493491440753",
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER ?? "5493491440753",
   shippingFee: Number(import.meta.env.VITE_SHIPPING_FEE ?? 1500),
-  mascotSrc: "/brand/mascot.png",
+  mascotSrc: "/brand/angel-hug.png",
+  mascots: {
+    hug: "/brand/angel-hug.png",
+    sit: "/brand/angel-sit.png",
+    bow: "/brand/angel-bow.png",
+    combo: "/brand/angel-combo.png",
+    nap: "/brand/angel-nap.png",
+    whatsapp: "/brand/angel-whatsapp.png",
+  },
   /** null = sin tope. Cuando el dueño fije cupo (ej. 10), va acá. */
   slotMaxPer: null as number | null,
   slotStartHour: 21,

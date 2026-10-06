@@ -17,30 +17,13 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="sky-bg relative min-h-dvh overflow-x-hidden">
-      {isHome ? (
-        <>
-          <img
-            src={siteConfig.mascotSrc}
-            alt=""
-            aria-hidden
-            className="pointer-events-none absolute right-[-1.5rem] top-28 z-10 w-28 select-none opacity-95 animate-drift sm:right-6 sm:top-32 sm:w-40 md:w-48"
-          />
-          <img
-            src={siteConfig.mascotSrc}
-            alt=""
-            aria-hidden
-            className="pointer-events-none absolute bottom-[28%] left-[-1rem] z-10 w-20 select-none opacity-80 animate-drift-slow sm:left-4 sm:w-28"
-          />
-        </>
-      ) : null}
-
       <header className="sticky top-0 z-40 border-b border-white/50 bg-cloud/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src={siteConfig.mascotSrc}
+              src={siteConfig.mascots.hug}
               alt=""
-              className="h-10 w-10 object-contain"
+              className="h-11 w-11 object-contain drop-shadow-sm sm:h-12 sm:w-12"
             />
             <span className="font-display text-xl font-bold text-blood sm:text-2xl">
               {siteConfig.brand}
@@ -70,11 +53,17 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main className="relative z-20">{children}</main>
 
-      <footer className="relative z-20 border-t border-white/60 px-4 py-10 text-center text-sm text-ink/60">
+      <footer className="relative z-20 overflow-hidden border-t border-white/60 px-4 py-10 text-center text-sm text-ink/60">
         <img
-          src={siteConfig.mascotSrc}
-          alt="Spicy, mascota de Bendito Bajón"
-          className="mx-auto h-20 w-auto object-contain drop-shadow-lg"
+          src={siteConfig.mascots.nap}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -left-6 bottom-0 hidden w-28 select-none opacity-90 drop-shadow-md sm:block md:w-36"
+        />
+        <img
+          src={isHome ? siteConfig.mascots.sit : siteConfig.mascots.hug}
+          alt="Mascota de Bendito Bajón"
+          className="relative mx-auto h-24 w-auto object-contain drop-shadow-lg sm:h-28"
         />
         <p className="mt-3 font-display text-lg font-semibold text-blood">
           {siteConfig.brand}

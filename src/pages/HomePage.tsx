@@ -3,6 +3,7 @@ import { formatMoney, siteConfig } from "../data/config"
 import { useCart } from "../lib/cart"
 import { InstagramIcon } from "../components/InstagramIcon"
 import { PhotoSoon } from "../components/PhotoSoon"
+import { SkyMascots } from "../components/SkyMascots"
 
 export function HomePage() {
   const { promos, products } = useCart()
@@ -11,13 +12,14 @@ export function HomePage() {
   return (
     <div>
       <section className="relative min-h-[82vh] overflow-hidden">
+        <SkyMascots />
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-16 top-24 h-32 w-52 rounded-full cloud animate-floaty" />
           <div className="absolute right-10 top-40 h-20 w-36 rounded-full cloud animate-floaty [animation-delay:1s]" />
           <div className="absolute bottom-28 left-1/3 h-24 w-44 rounded-full cloud animate-floaty [animation-delay:0.4s]" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
+        <div className="relative mx-auto grid max-w-5xl items-center gap-6 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 md:grid-cols-[1fr_minmax(16rem,22rem)] md:gap-8 md:pb-20">
           <div className="max-w-2xl animate-fade-up">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-blood/80">
               {siteConfig.city} · smash burgers
@@ -49,6 +51,15 @@ export function HomePage() {
                 <InstagramIcon className="h-5 w-5" />
               </a>
             </div>
+          </div>
+
+          <div className="relative mx-auto w-[min(100%,20rem)] animate-bob md:w-full">
+            <div className="pointer-events-none absolute inset-x-4 bottom-6 h-16 rounded-full bg-white/50 blur-md" />
+            <img
+              src={siteConfig.mascots.sit}
+              alt="Mascota de Bendito Bajón, sentada en una nube"
+              className="relative z-10 w-full select-none drop-shadow-2xl"
+            />
           </div>
         </div>
       </section>
