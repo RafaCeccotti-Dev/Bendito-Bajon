@@ -73,7 +73,7 @@ export function HomePage() {
           </div>
 
           <div className="relative animate-hero-pop [animation-delay:120ms]">
-            <FallingBurger photoSrc="/menu/clasica.jpg" />
+            <FallingBurger />
           </div>
         </div>
       </section>

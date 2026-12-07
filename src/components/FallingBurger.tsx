@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 type Props = {
-  photoSrc?: string
-  photoAlt?: string
+  src?: string
 }
 
-export function FallingBurger({
-  photoSrc = "/menu/clasica.jpg",
-  photoAlt = "Smash burger Bendito Bajón",
-}: Props) {
+export function FallingBurger({ src = "/brand/burger-fall.mp4" }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [runId, setRunId] = useState(0)
   const [reduced, setReduced] = useState(false)
 
@@ -20,6 +17,18 @@ export function FallingBurger({
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    el.currentTime = 0
+    if (reduced) {
+      el.pause()
+      return
+    }
+    const play = el.play()
+    if (play && typeof play.catch === "function") play.catch(() => {})
+  }, [runId, reduced])
+
   const replay = useCallback(() => {
     if (reduced) return
     setRunId((n) => n + 1)
@@ -30,19 +39,18 @@ export function FallingBurger({
       <div className="pointer-events-none absolute inset-x-6 bottom-4 h-10 rounded-[100%] bg-blood/15 blur-md" />
       <div className="pointer-events-none absolute -right-6 -top-4 h-20 w-20 rounded-full bg-halo/40 blur-2xl" />
 
-      <div
-        key={runId}
-        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]"
-        aria-label="Hamburguesa Bendito cayendo"
-      >
-        <img
-          src={photoSrc}
-          alt={photoAlt}
-          className={`absolute inset-x-0 bottom-2 mx-auto aspect-square w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70 ${
-            reduced ? "opacity-100" : "burger-photo-drop"
-          }`}
+      <div className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]">
+        <video
+          key={runId}
+          ref={videoRef}
+          src={src}
+          className="absolute inset-x-0 bottom-2 mx-auto aspect-square w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70"
+          muted
+          playsInline
+          autoPlay={!reduced}
+          preload="auto"
+          aria-label="Hamburguesa Bendito cayendo"
         />
-        {!reduced ? <span className="burger-splash" aria-hidden /> : null}
       </div>
 
       <button
