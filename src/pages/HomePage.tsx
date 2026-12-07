@@ -11,6 +11,10 @@ import { SkyMascots } from "../components/SkyMascots"
 export function HomePage() {
   const { promos, products } = useCart()
   const featured = products.filter((p) => p.image).slice(0, 6)
+  const heroBurger =
+    products.find((p) => p.image?.includes("cheese-bacon"))?.image ??
+    products.find((p) => p.image)?.image ??
+    "/menu/cheese-bacon.jpg"
 
   return (
     <div>
@@ -73,7 +77,7 @@ export function HomePage() {
           </div>
 
           <div className="relative animate-hero-pop [animation-delay:120ms]">
-            <FallingBurger />
+            <FallingBurger photoSrc={heroBurger} />
           </div>
         </div>
       </section>

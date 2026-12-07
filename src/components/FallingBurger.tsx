@@ -1,41 +1,49 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
+
+const LAYERS = [
+  { id: "top", label: "Pan superior", delay: 0 },
+  { id: "lettuce", label: "Lechuga", delay: 180 },
+  { id: "tomato", label: "Tomate", delay: 320 },
+  { id: "cheese", label: "Cheddar", delay: 460 },
+  { id: "patty", label: "Medallón smash", delay: 620 },
+  { id: "bottom", label: "Pan inferior", delay: 780 },
+] as const
 
 type Props = {
-  src?: string
-  poster?: string
+  photoSrc?: string
+  photoAlt?: string
 }
 
-/** Hero video estilo Alfajor: burger real cayendo, con replay. */
 export function FallingBurger({
-  src = "/brand/burger-fall.mp4",
-  poster = "/menu/clasica.jpg",
+  photoSrc = "/menu/cheese-bacon.jpg",
+  photoAlt = "Smash burger Bendito Bajón",
 }: Props) {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const [runId, setRunId] = useState(0)
+  const [showPhoto, setShowPhoto] = useState(false)
   const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     setReduced(mq.matches)
-    const onChange = () => setReduced(mq.matches)
+    if (mq.matches) setShowPhoto(true)
+    const onChange = () => {
+      setReduced(mq.matches)
+      if (mq.matches) setShowPhoto(true)
+    }
     mq.addEventListener("change", onChange)
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
   useEffect(() => {
-    const el = videoRef.current
-    if (!el) return
-    el.currentTime = 0
-    if (reduced) {
-      el.pause()
-      return
-    }
-    const p = el.play()
-    if (p && typeof p.catch === "function") p.catch(() => {})
+    if (reduced) return
+    setShowPhoto(false)
+    const t = window.setTimeout(() => setShowPhoto(true), 1680)
+    return () => window.clearTimeout(t)
   }, [runId, reduced])
 
   const replay = useCallback(() => {
     if (reduced) return
+    setShowPhoto(false)
     setRunId((n) => n + 1)
   }, [reduced])
 
@@ -44,18 +52,35 @@ export function FallingBurger({
       <div className="pointer-events-none absolute inset-x-6 bottom-4 h-10 rounded-[100%] bg-blood/15 blur-md" />
       <div className="pointer-events-none absolute -right-6 -top-4 h-20 w-20 rounded-full bg-halo/40 blur-2xl" />
 
-      <div className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]">
-        <video
-          key={runId}
-          ref={videoRef}
-          className="absolute inset-x-0 bottom-2 mx-auto aspect-[9/16] h-[95%] w-auto max-w-full rounded-[1.6rem] bg-[#f2eee2] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70"
-          src={src}
-          poster={poster}
-          muted
-          playsInline
-          autoPlay={!reduced}
-          preload="auto"
-          aria-label="Hamburguesa Bendito cayendo"
+      <div
+        key={runId}
+        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]"
+        aria-label="Hamburguesa Bendito cayendo"
+      >
+        {!showPhoto ? (
+          <div className="burger-stack absolute inset-x-0 bottom-8 mx-auto h-[15.5rem] w-[13.5rem]">
+            {LAYERS.map((layer) => (
+              <div
+                key={layer.id}
+                className={`burger-layer burger-layer--${layer.id}`}
+                style={{ animationDelay: `${layer.delay}ms` }}
+                aria-hidden
+              />
+            ))}
+            <span className="burger-splash" aria-hidden />
+          </div>
+        ) : null}
+
+        <img
+          src={photoSrc}
+          alt={photoAlt}
+          className={`absolute inset-x-0 bottom-2 mx-auto w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70 ${
+            showPhoto
+              ? reduced
+                ? "opacity-100"
+                : "animate-burger-reveal"
+              : "pointer-events-none opacity-0"
+          }`}
         />
       </div>
 
