@@ -1,27 +1,38 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
+
+const LAYERS = [
+  { id: "top", label: "Pan superior", delay: 0 },
+  { id: "lettuce", label: "Lechuga", delay: 220 },
+  { id: "tomato", label: "Tomate", delay: 400 },
+  { id: "cheese", label: "Cheddar", delay: 580 },
+  { id: "patty", label: "Medallón smash", delay: 780 },
+  { id: "bottom", label: "Pan inferior", delay: 980 },
+] as const
 
 type Props = {
-  src?: string
-  poster?: string
+  photoSrc?: string
+  photoAlt?: string
 }
 
-/** Hero estilo Alfajor: video de la burger cayendo + replay. */
+/**
+ * Animación original estilo Alfajor: capas cayendo y después la foto real.
+ * No se apaga por prefers-reduced-motion (eso dejaba solo la foto estática).
+ */
 export function FallingBurger({
-  src = "/brand/burger-fall.mp4",
-  poster = "/menu/clasica.jpg",
+  photoSrc = "/menu/clasica.jpg",
+  photoAlt = "Smash burger Bendito Bajón",
 }: Props) {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const [runId, setRunId] = useState(0)
+  const [showPhoto, setShowPhoto] = useState(false)
 
   useEffect(() => {
-    const el = videoRef.current
-    if (!el) return
-    el.currentTime = 0
-    const play = el.play()
-    if (play && typeof play.catch === "function") play.catch(() => {})
+    setShowPhoto(false)
+    const t = window.setTimeout(() => setShowPhoto(true), 2600)
+    return () => window.clearTimeout(t)
   }, [runId])
 
   const replay = useCallback(() => {
+    setShowPhoto(false)
     setRunId((n) => n + 1)
   }, [])
 
@@ -31,42 +42,37 @@ export function FallingBurger({
       <div className="pointer-events-none absolute -right-6 -top-4 h-20 w-20 rounded-full bg-halo/40 blur-2xl" />
 
       <div
-        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-center justify-center sm:h-[24rem]"
+        key={runId}
+        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]"
         aria-label="Hamburguesa Bendito cayendo"
       >
-        {/* Poster debajo por si el último frame del video queda en blanco */}
+        {!showPhoto ? (
+          <div className="burger-stack absolute inset-x-0 bottom-8 mx-auto h-[15.5rem] w-[13.5rem]">
+            {LAYERS.map((layer) => (
+              <div
+                key={layer.id}
+                className={`burger-layer burger-layer--${layer.id}`}
+                style={{ animationDelay: `${layer.delay}ms` }}
+                aria-hidden
+              />
+            ))}
+            <span className="burger-splash" aria-hidden />
+          </div>
+        ) : null}
+
         <img
-          src={poster}
-          alt=""
-          aria-hidden
-          className="absolute inset-x-0 bottom-2 mx-auto aspect-square w-[92%] rounded-[1.6rem] object-cover opacity-90"
-        />
-        <video
-          key={runId}
-          ref={videoRef}
-          className="relative z-10 aspect-square w-[92%] rounded-[1.6rem] bg-transparent object-contain drop-shadow-2xl"
-          src={src}
-          poster={poster}
-          muted
-          playsInline
-          autoPlay
-          preload="auto"
-          onEnded={(e) => {
-            const v = e.currentTarget
-            // Congela el último frame visible
-            try {
-              v.currentTime = Math.max(0, v.duration - 0.05)
-            } catch {
-              /* ignore */
-            }
-          }}
+          src={photoSrc}
+          alt={photoAlt}
+          className={`absolute inset-x-0 bottom-2 mx-auto w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70 ${
+            showPhoto ? "animate-burger-reveal" : "pointer-events-none opacity-0"
+          }`}
         />
       </div>
 
       <button
         type="button"
         onClick={replay}
-        className="absolute bottom-[5.5rem] right-1 z-20 grid h-11 w-11 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:scale-105 hover:bg-blood-hot sm:bottom-[6.5rem] sm:right-2"
+        className="absolute bottom-[5.5rem] right-1 z-10 grid h-11 w-11 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:scale-105 hover:bg-blood-hot sm:bottom-[6.5rem] sm:right-2"
         aria-label="Armala de nuevo"
         title="Armala de nuevo"
       >

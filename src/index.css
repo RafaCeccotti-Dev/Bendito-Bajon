@@ -417,14 +417,13 @@ a {
   .animate-fly-tilt,
   .animate-glide,
   .animate-cloud-slide,
-  .animate-burger-reveal,
   .animate-hero-pop,
   .burger-photo-drop,
-  .marquee-track,
-  .burger-layer,
-  .burger-splash {
+  .marquee-track {
     animation: none !important;
   }
+
+  /* burger-layer / burger-reveal / burger-splash: se mantienen vivos en el hero */
 
   .reveal-base,
   .btn-press,
