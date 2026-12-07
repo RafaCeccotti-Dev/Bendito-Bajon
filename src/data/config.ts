@@ -2,6 +2,14 @@ export const siteConfig = {
   brand: "Bendito Bajón",
   tagline: "#momentobajon",
   city: "Ceres",
+  province: "Santa Fe",
+  street: "3 de Febrero 318",
+  address: "3 de Febrero 318, Ceres, Santa Fe",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=3+de+Febrero+318%2C+Ceres%2C+Santa+Fe",
+  mapsEmbedUrl:
+    "https://maps.google.com/maps?q=3+de+Febrero+318,+Ceres,+Santa+Fe&z=16&output=embed",
+  hoursLabel: "21 a 23 hs",
   instagramUrl: "https://www.instagram.com/bendito.bajon_/",
   catalogUrl: "https://wa.me/c/5493491440753",
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER ?? "5493491440753",

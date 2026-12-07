@@ -16,12 +16,14 @@ export function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
-        <h1 className="font-display text-4xl font-bold text-blood">Carrito vacío</h1>
+      <div className="mx-auto max-w-xl px-4 py-14 text-center sm:px-6 sm:py-16">
+        <h1 className="font-display text-3xl font-bold text-blood sm:text-4xl">
+          Carrito vacío
+        </h1>
         <p className="mt-3 text-ink/70">Sumá alguna smash desde el menú.</p>
         <Link
           to="/menu"
-          className="mt-8 inline-flex h-12 items-center rounded-full bg-blood px-6 font-extrabold text-white"
+          className="btn-press mt-8 inline-flex h-12 items-center rounded-full bg-blood px-6 font-extrabold text-white shadow-md"
         >
           Ir al menú
         </Link>
@@ -30,9 +32,11 @@ export function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-4xl font-bold text-blood">Tu carrito</h1>
-      <div className="mt-8 space-y-4">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 className="font-display text-3xl font-bold text-blood sm:text-4xl">
+        Tu carrito
+      </h1>
+      <div className="mt-6 space-y-3.5 sm:mt-8 sm:space-y-4">
         {items.map((item) => {
           const product = getProduct(item.productId)
           if (!product) return null
@@ -43,11 +47,11 @@ export function CartPage() {
           return (
             <div
               key={item.key}
-              className="rounded-3xl border border-white/70 bg-white/70 p-5 shadow-sm backdrop-blur"
+              className="rounded-[1.5rem] border border-white/70 bg-white/75 p-4 shadow-sm backdrop-blur sm:rounded-3xl sm:p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-blood">
+                <div className="min-w-0">
+                  <h2 className="font-display text-xl font-bold leading-tight text-blood sm:text-2xl">
                     {label}
                   </h2>
                   <p className="mt-1 text-sm text-ink/65">
@@ -65,6 +69,7 @@ export function CartPage() {
                   <input
                     type="number"
                     min={1}
+                    inputMode="numeric"
                     value={item.qty}
                     onChange={(e) => setQty(item.key, Number(e.target.value) || 1)}
                     className="ml-2 h-10 w-16 rounded-xl border border-blood/20 bg-cloud px-2"
@@ -93,14 +98,14 @@ export function CartPage() {
         })}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-blood px-5 py-5 text-white">
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] bg-blood px-5 py-5 text-white shadow-[0_18px_40px_-24px_rgba(122,31,31,0.9)] sm:mt-8 sm:rounded-3xl">
         <div>
           <p className="text-sm opacity-80">Subtotal</p>
           <p className="font-display text-3xl font-bold">{formatMoney(subtotal)}</p>
         </div>
         <Link
           to="/checkout"
-          className="inline-flex h-12 items-center rounded-full bg-halo px-6 text-sm font-extrabold text-ink"
+          className="btn-press inline-flex h-12 items-center rounded-full bg-halo px-6 text-sm font-extrabold text-ink"
         >
           Continuar
         </Link>

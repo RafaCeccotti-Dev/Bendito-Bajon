@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Link, Navigate, useSearchParams } from "react-router-dom"
 import { formatMoney, siteConfig, sizeLabels } from "../data/config"
+import { LocationPin } from "../components/LocationPin"
 import { useCart } from "../lib/cart"
 import {
   buildOrderFromCart,
@@ -314,9 +315,11 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-4xl font-bold text-blood">Checkout</h1>
-      <p className="mt-2 text-ink/70">
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 className="font-display text-3xl font-bold text-blood sm:text-4xl">
+        Checkout
+      </h1>
+      <p className="mt-2 text-sm text-ink/70 sm:text-base">
         Completá los datos. <strong>Pagar con MercadoPago</strong> cobra el
         pedido y, si el pago sale, te abre el WhatsApp del local con el pedido
         ya pagado.
@@ -354,7 +357,7 @@ export function CheckoutPage() {
             <button
               type="button"
               onClick={() => setMode("delivery")}
-              className={`rounded-full px-4 py-2 text-sm font-extrabold ${
+              className={`btn-press rounded-full px-4 py-2.5 text-sm font-extrabold ${
                 mode === "delivery" ? "bg-blood text-white" : "bg-white/80 text-blood"
               }`}
             >
@@ -363,13 +366,18 @@ export function CheckoutPage() {
             <button
               type="button"
               onClick={() => setMode("pickup")}
-              className={`rounded-full px-4 py-2 text-sm font-extrabold ${
+              className={`btn-press rounded-full px-4 py-2.5 text-sm font-extrabold ${
                 mode === "pickup" ? "bg-blood text-white" : "bg-white/80 text-blood"
               }`}
             >
               Retiro en el local
             </button>
           </div>
+          {mode === "pickup" ? (
+            <div className="pt-1">
+              <LocationPin variant="card" showHours />
+            </div>
+          ) : null}
         </fieldset>
 
         <fieldset className="space-y-3">
@@ -455,7 +463,7 @@ export function CheckoutPage() {
           type="button"
           disabled={loading !== null || !mpStatus?.configured}
           onClick={(e) => void payWithMercadoPago(e)}
-          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#009EE3] text-base font-extrabold text-white transition hover:brightness-110 disabled:opacity-50"
+          className="btn-press inline-flex h-12 w-full items-center justify-center rounded-full bg-[#009EE3] text-base font-extrabold text-white transition hover:brightness-110 disabled:opacity-50"
         >
           {loading === "mp" ? "Abriendo MercadoPago…" : "Pagar con MercadoPago"}
         </button>
@@ -464,7 +472,7 @@ export function CheckoutPage() {
           type="button"
           disabled={loading !== null}
           onClick={(e) => void sendWhatsAppOnly(e)}
-          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-blood text-base font-extrabold text-white transition hover:bg-blood-hot disabled:opacity-60"
+          className="btn-press inline-flex h-12 w-full items-center justify-center rounded-full bg-blood text-base font-extrabold text-white transition hover:bg-blood-hot disabled:opacity-60"
         >
           {loading === "wpp" ? "Abriendo WhatsApp…" : "Confirmar por WhatsApp"}
         </button>

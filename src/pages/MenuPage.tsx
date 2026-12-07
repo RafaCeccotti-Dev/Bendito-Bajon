@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { burgerSizes, formatMoney, sizeLabels, type Size } from "../data/config"
 import { useCart, type Product } from "../lib/cart"
@@ -21,37 +21,40 @@ function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false)
 
   return (
-    <article className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/65 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="card-lift overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/70 shadow-sm backdrop-blur sm:rounded-[1.75rem]">
       {product.image ? (
         <div className="aspect-square w-full overflow-hidden bg-ink/5">
           <img
             src={product.image}
             alt={product.name}
-            className="h-full w-full object-cover object-center"
+            loading="lazy"
+            className="h-full w-full object-cover object-center transition duration-500 hover:scale-105"
           />
         </div>
       ) : (
         <PhotoSoon />
       )}
-      <div className="p-5">
-        <h3 className="font-display text-2xl font-bold text-blood">{product.name}</h3>
+      <div className="p-4 sm:p-5">
+        <h3 className="font-display text-xl font-bold text-blood sm:text-2xl">
+          {product.name}
+        </h3>
         <p className="mt-2 text-sm leading-relaxed text-ink/70">{product.description}</p>
 
         {isSized ? (
-          <div className="mt-4 grid grid-cols-4 gap-2">
+          <div className="mt-4 grid grid-cols-4 gap-1.5 sm:gap-2">
             {burgerSizes.map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setSize(option)}
-                className={`rounded-2xl border px-2 py-2 text-center transition ${
+                className={`rounded-2xl border px-1.5 py-2 text-center transition active:scale-[0.97] sm:px-2 ${
                   size === option
-                    ? "border-blood bg-blood text-white"
+                    ? "border-blood bg-blood text-white shadow-sm"
                     : "border-blood/15 bg-cloud text-ink hover:border-blood/40"
                 }`}
               >
-                <div className="text-xs font-extrabold">{option}</div>
-                <div className="text-[11px] opacity-90">
+                <div className="text-[11px] font-extrabold sm:text-xs">{option}</div>
+                <div className="text-[10px] opacity-90 sm:text-[11px]">
                   {formatMoney(unitPrice(product, option))}
                 </div>
               </button>
@@ -70,7 +73,7 @@ function ProductCard({ product }: { product: Product }) {
             setAdded(true)
             window.setTimeout(() => setAdded(false), 1200)
           }}
-          className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-blood text-sm font-extrabold text-white transition hover:bg-blood-hot"
+          className="btn-press mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-blood text-sm font-extrabold text-white transition hover:bg-blood-hot"
         >
           {added
             ? "Agregado ✓"
@@ -84,16 +87,24 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 export function MenuPage() {
-  const { products, promos } = useCart()
+  const { products, promos, count } = useCart()
   const [params] = useSearchParams()
   const initial = (params.get("cat") as (typeof categories)[number]["id"]) || "burgers"
   const [active, setActive] = useState<(typeof categories)[number]["id"]>(
     categories.some((c) => c.id === initial) ? initial : "burgers",
   )
+  const tabsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (categories.some((c) => c.id === initial)) setActive(initial)
   }, [initial])
+
+  useEffect(() => {
+    const root = tabsRef.current
+    if (!root) return
+    const btn = root.querySelector<HTMLButtonElement>(`[data-cat="${active}"]`)
+    btn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+  }, [active])
 
   const list = useMemo(
     () => products.filter((item) => item.category === active),
@@ -101,62 +112,68 @@ export function MenuPage() {
   )
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blood/70">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-blood/70 sm:text-xs">
             Pedido online
           </p>
-          <h1 className="mt-2 font-display text-4xl font-bold text-blood">Menú</h1>
-          <p className="mt-2 text-ink/70">
+          <h1 className="mt-2 font-display text-3xl font-bold text-blood sm:text-4xl">
+            Menú
+          </h1>
+          <p className="mt-2 text-sm text-ink/70 sm:text-base">
             Burgers, papas, postres, bebidas y promos.
           </p>
         </div>
         <Link
           to="/carrito"
-          className="inline-flex h-11 items-center rounded-full bg-halo px-5 text-sm font-extrabold text-ink"
+          className="btn-press inline-flex h-11 items-center rounded-full bg-halo px-5 text-sm font-extrabold text-ink shadow-sm"
         >
-          Ver carrito
+          Ver carrito{count > 0 ? ` (${count})` : ""}
         </Link>
       </div>
 
-      <div className="mt-8 flex gap-2 overflow-x-auto pb-1">
-        {categories.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            onClick={() => setActive(category.id)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-extrabold transition ${
-              active === category.id
-                ? "bg-blood text-white"
-                : "bg-white/70 text-blood hover:bg-white"
-            }`}
-          >
-            {category.label}
-          </button>
-        ))}
+      <div className="sticky top-[3.35rem] z-30 -mx-4 mt-6 border-y border-white/40 bg-cloud/90 px-4 py-2.5 backdrop-blur-xl sm:top-[3.85rem] sm:-mx-0 sm:rounded-2xl sm:border sm:border-white/60 sm:px-2 sm:py-2">
+        <div ref={tabsRef} className="flex gap-2 overflow-x-auto pb-0.5 scrollbar-none">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              data-cat={category.id}
+              onClick={() => setActive(category.id)}
+              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-extrabold transition active:scale-[0.97] sm:px-4 sm:text-sm ${
+                active === category.id
+                  ? "bg-blood text-white shadow-sm"
+                  : "bg-white/75 text-blood hover:bg-white"
+              }`}
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {active === "promos" ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3.5 sm:mt-8 sm:gap-4 sm:grid-cols-2">
           {promos.map((promo) => (
             <article
               key={promo.id}
-              className="overflow-hidden rounded-3xl border border-white/70 bg-white/65 shadow-sm backdrop-blur"
+              className="card-lift overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/70 shadow-sm backdrop-blur sm:rounded-3xl"
             >
               {promo.image ? (
                 <div className="aspect-square w-full overflow-hidden bg-ink/5">
                   <img
                     src={promo.image}
                     alt={promo.title}
+                    loading="lazy"
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
               ) : (
                 <PhotoSoon />
               )}
-              <div className="p-5">
-                <h3 className="font-display text-2xl font-bold text-blood">
+              <div className="p-4 sm:p-5">
+                <h3 className="font-display text-xl font-bold text-blood sm:text-2xl">
                   {promo.title}
                 </h3>
                 <p className="mt-2 text-sm text-ink/70">{promo.description}</p>
@@ -174,10 +191,15 @@ export function MenuPage() {
           ))}
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3.5 sm:mt-8 sm:gap-4 sm:grid-cols-2">
           {list.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+          {list.length === 0 ? (
+            <p className="rounded-[1.5rem] border border-dashed border-blood/20 bg-white/50 px-5 py-10 text-center text-sm font-bold text-ink/55 sm:col-span-2">
+              Pronto sumamos esta sección a la carta.
+            </p>
+          ) : null}
         </div>
       )}
     </div>

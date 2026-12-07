@@ -12,6 +12,10 @@
   --color-ink: #2a1515;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body,
 #root {
@@ -23,6 +27,22 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: #cfe9ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes floaty {
@@ -221,6 +241,44 @@ body {
   animation: marquee-x 28s linear infinite;
 }
 
+.btn-press {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.btn-press:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.btn-press:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -24px rgba(42, 21, 21, 0.35);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 .burger-stack {
   position: relative;
 }
@@ -309,10 +367,11 @@ body {
 
 .reveal-base {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(22px);
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .reveal-in {
@@ -321,6 +380,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-floaty,
   .animate-drift,
   .animate-drift-slow,
@@ -336,20 +399,28 @@ body {
     animation: none !important;
   }
 
-  .reveal-base {
+  .reveal-base,
+  .btn-press,
+  .card-lift {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .btn-press:hover,
+  .btn-press:active,
+  .card-lift:hover {
+    transform: none;
   }
 }
 
 .sky-bg {
   background:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.8), transparent 30%),
-    radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.55), transparent 26%),
-    radial-gradient(circle at 70% 70%, rgba(245, 196, 81, 0.16), transparent 36%),
-    radial-gradient(circle at 50% 100%, rgba(122, 31, 31, 0.08), transparent 42%),
-    linear-gradient(180deg, #6fafdf 0%, #cfe9ff 46%, #f7fbff 100%);
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.84), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.58), transparent 24%),
+    radial-gradient(circle at 72% 68%, rgba(245, 196, 81, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(122, 31, 31, 0.07), transparent 40%),
+    linear-gradient(180deg, #6aabdb 0%, #cfe9ff 44%, #f7fbff 100%);
 }
 
 .sr-only {
@@ -368,4 +439,36 @@ body {
   background: rgba(255, 255, 255, 0.78);
   filter: blur(0.2px);
   box-shadow: 0 10px 30px rgba(79, 148, 212, 0.18);
+}
+
+@media (max-width: 640px) {
+  .burger-layer--top {
+    bottom: 5.1rem;
+    height: 2.65rem;
+  }
+
+  .burger-layer--lettuce {
+    bottom: 4.45rem;
+    height: 0.9rem;
+  }
+
+  .burger-layer--tomato {
+    bottom: 3.9rem;
+    height: 0.72rem;
+  }
+
+  .burger-layer--cheese {
+    bottom: 3.35rem;
+    height: 0.8rem;
+  }
+
+  .burger-layer--patty {
+    bottom: 2.15rem;
+    height: 1.4rem;
+  }
+
+  .burger-layer--bottom {
+    bottom: 0.7rem;
+    height: 1.6rem;
+  }
 }

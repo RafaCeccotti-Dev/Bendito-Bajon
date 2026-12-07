@@ -48,17 +48,17 @@ export function FallingBurger({
   }, [reduced])
 
   return (
-    <div className="relative mx-auto w-[min(100%,18rem)] sm:w-[min(100%,20rem)] md:w-full">
-      <div className="pointer-events-none absolute inset-x-6 bottom-4 h-10 rounded-[100%] bg-blood/15 blur-md" />
-      <div className="pointer-events-none absolute -right-6 -top-4 h-20 w-20 rounded-full bg-halo/40 blur-2xl" />
+    <div className="relative mx-auto w-[min(100%,16.5rem)] sm:w-[min(100%,20rem)] md:w-full">
+      <div className="pointer-events-none absolute inset-x-6 bottom-3 h-8 rounded-[100%] bg-blood/15 blur-md sm:bottom-4 sm:h-10" />
+      <div className="pointer-events-none absolute -right-4 -top-3 h-16 w-16 rounded-full bg-halo/35 blur-2xl sm:-right-6 sm:-top-4 sm:h-20 sm:w-20" />
 
       <div
         key={runId}
-        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]"
+        className="relative mx-auto flex h-[17.5rem] w-full max-w-[16rem] items-end justify-center sm:h-[24rem] sm:max-w-[17rem]"
         aria-label="Hamburguesa Bendito cayendo"
       >
         {!showPhoto ? (
-          <div className="burger-stack absolute inset-x-0 bottom-8 mx-auto h-[15.5rem] w-[13.5rem]">
+          <div className="burger-stack absolute inset-x-0 bottom-6 mx-auto h-[12.5rem] w-[11.5rem] sm:bottom-8 sm:h-[15.5rem] sm:w-[13.5rem]">
             {LAYERS.map((layer) => (
               <div
                 key={layer.id}
@@ -74,7 +74,7 @@ export function FallingBurger({
         <img
           src={photoSrc}
           alt={photoAlt}
-          className={`absolute inset-x-0 bottom-2 mx-auto w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70 ${
+          className={`absolute inset-x-0 bottom-1 mx-auto w-[92%] rounded-[1.35rem] object-cover shadow-[0_24px_44px_-22px_rgba(42,21,21,0.55)] ring-4 ring-white/70 sm:bottom-2 sm:rounded-[1.6rem] ${
             showPhoto
               ? reduced
                 ? "opacity-100"
@@ -88,7 +88,7 @@ export function FallingBurger({
         type="button"
         onClick={replay}
         disabled={reduced}
-        className="absolute bottom-[5.5rem] right-1 z-10 grid h-11 w-11 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:scale-105 hover:bg-blood-hot disabled:cursor-not-allowed disabled:opacity-40 sm:bottom-[6.5rem] sm:right-2"
+        className="btn-press absolute bottom-[4.25rem] right-0 z-10 grid h-10 w-10 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:bg-blood-hot disabled:cursor-not-allowed disabled:opacity-40 sm:bottom-[6.5rem] sm:right-2 sm:h-11 sm:w-11"
         aria-label="Armala de nuevo"
         title="Armala de nuevo"
       >
