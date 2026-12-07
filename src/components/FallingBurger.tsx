@@ -5,10 +5,7 @@ type Props = {
   poster?: string
 }
 
-/**
- * Hero estilo Alfajor: video de la burger cayendo.
- * No se apaga por prefers-reduced-motion (si no, solo se ve la foto estática).
- */
+/** Hero estilo Alfajor: video de la burger cayendo + replay. */
 export function FallingBurger({
   src = "/brand/burger-fall.mp4",
   poster = "/menu/clasica.jpg",
@@ -21,11 +18,7 @@ export function FallingBurger({
     if (!el) return
     el.currentTime = 0
     const play = el.play()
-    if (play && typeof play.catch === "function") {
-      play.catch(() => {
-        // autoplay bloqueado: el usuario puede tocar replay
-      })
-    }
+    if (play && typeof play.catch === "function") play.catch(() => {})
   }, [runId])
 
   const replay = useCallback(() => {
@@ -38,26 +31,42 @@ export function FallingBurger({
       <div className="pointer-events-none absolute -right-6 -top-4 h-20 w-20 rounded-full bg-halo/40 blur-2xl" />
 
       <div
-        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-end justify-center sm:h-[24rem]"
+        className="relative mx-auto flex h-[22rem] w-full max-w-[17rem] items-center justify-center sm:h-[24rem]"
         aria-label="Hamburguesa Bendito cayendo"
       >
+        {/* Poster debajo por si el último frame del video queda en blanco */}
+        <img
+          src={poster}
+          alt=""
+          aria-hidden
+          className="absolute inset-x-0 bottom-2 mx-auto aspect-square w-[92%] rounded-[1.6rem] object-cover opacity-90"
+        />
         <video
           key={runId}
           ref={videoRef}
-          className="absolute inset-x-0 bottom-2 mx-auto aspect-[9/16] h-[95%] w-auto max-w-full rounded-[1.6rem] bg-[#efeae7] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70"
+          className="relative z-10 aspect-square w-[92%] rounded-[1.6rem] bg-transparent object-contain drop-shadow-2xl"
           src={src}
           poster={poster}
           muted
           playsInline
           autoPlay
           preload="auto"
+          onEnded={(e) => {
+            const v = e.currentTarget
+            // Congela el último frame visible
+            try {
+              v.currentTime = Math.max(0, v.duration - 0.05)
+            } catch {
+              /* ignore */
+            }
+          }}
         />
       </div>
 
       <button
         type="button"
         onClick={replay}
-        className="absolute bottom-[5.5rem] right-1 z-10 grid h-11 w-11 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:scale-105 hover:bg-blood-hot sm:bottom-[6.5rem] sm:right-2"
+        className="absolute bottom-[5.5rem] right-1 z-20 grid h-11 w-11 place-items-center rounded-full bg-blood text-white shadow-[0_12px_24px_-12px_rgba(122,31,31,0.85)] transition hover:scale-105 hover:bg-blood-hot sm:bottom-[6.5rem] sm:right-2"
         aria-label="Armala de nuevo"
         title="Armala de nuevo"
       >
