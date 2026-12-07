@@ -2,9 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 type Props = {
   src?: string
+  poster?: string
 }
 
-export function FallingBurger({ src = "/brand/burger-fall.mp4" }: Props) {
+/** Hero video estilo Alfajor: burger real cayendo, con replay. */
+export function FallingBurger({
+  src = "/brand/burger-fall.mp4",
+  poster = "/menu/clasica.jpg",
+}: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [runId, setRunId] = useState(0)
   const [reduced, setReduced] = useState(false)
@@ -25,8 +30,8 @@ export function FallingBurger({ src = "/brand/burger-fall.mp4" }: Props) {
       el.pause()
       return
     }
-    const play = el.play()
-    if (play && typeof play.catch === "function") play.catch(() => {})
+    const p = el.play()
+    if (p && typeof p.catch === "function") p.catch(() => {})
   }, [runId, reduced])
 
   const replay = useCallback(() => {
@@ -43,8 +48,9 @@ export function FallingBurger({ src = "/brand/burger-fall.mp4" }: Props) {
         <video
           key={runId}
           ref={videoRef}
+          className="absolute inset-x-0 bottom-2 mx-auto aspect-[9/16] h-[95%] w-auto max-w-full rounded-[1.6rem] bg-[#f2eee2] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70"
           src={src}
-          className="absolute inset-x-0 bottom-2 mx-auto aspect-square w-[92%] rounded-[1.6rem] object-cover shadow-[0_28px_50px_-24px_rgba(42,21,21,0.55)] ring-4 ring-white/70"
+          poster={poster}
           muted
           playsInline
           autoPlay={!reduced}
